@@ -53,7 +53,9 @@ ENV TITLE="${APP_TITLE}" \
 # drivers for the software fallback, the GTK desktop portal for the file
 # dialogs, the ALSA to PulseAudio bridge so sound reaches the browser, and the
 # metric-compatible office fonts, since Word, Excel and PowerPoint files ask
-# for Calibri, Cambria and Arial by name.
+# for Calibri, Cambria and Arial by name. The upgrade takes the Ubuntu fixes
+# published since LinuxServer built the base, nginx and the Docker CLI plugins
+# among them.
 WORKDIR /tmp
 RUN set -eux; \
     case "${TARGETARCH}" in \
@@ -68,6 +70,7 @@ RUN set -eux; \
     grep " ${deb}\$" SHA256SUMS.txt > deb.sha256; \
     sha256sum -c deb.sha256; \
     apt-get update; \
+    DEBIAN_FRONTEND=noninteractive apt-get upgrade -y; \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         "/tmp/${deb}" \
         mesa-vulkan-drivers libegl-mesa0 libgl1-mesa-dri \

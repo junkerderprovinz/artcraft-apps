@@ -55,6 +55,9 @@ ENV TITLE="${APP_TITLE}" \
 # metric-compatible office fonts, since Word, Excel and PowerPoint files ask
 # for Calibri, Cambria and Arial by name.
 #
+# GitHub's release downloads sometimes answer 618, which curl retries only
+# with --retry-all-errors.
+#
 # The upgrade takes the fixes Ubuntu and Docker have published since
 # LinuxServer built the base. Its edits to package config files such as
 # sudoers are kept, and xvfb is held because the base replaces its Xvfb with
@@ -68,8 +71,8 @@ RUN set -eux; \
     esac; \
     deb="${APP}-${APP_VERSION}-linux-${arch}.deb"; \
     url="https://github.com/storytold/${APP}/releases/download/v${APP_VERSION}"; \
-    curl -fsSL --retry 3 -o "${deb}" "${url}/${deb}"; \
-    curl -fsSL --retry 3 -o SHA256SUMS.txt "${url}/SHA256SUMS.txt"; \
+    curl -fsSL --retry 3 --retry-all-errors --retry-delay 10 -o "${deb}" "${url}/${deb}"; \
+    curl -fsSL --retry 3 --retry-all-errors --retry-delay 10 -o SHA256SUMS.txt "${url}/SHA256SUMS.txt"; \
     grep " ${deb}\$" SHA256SUMS.txt > deb.sha256; \
     sha256sum -c deb.sha256; \
     apt-get update; \

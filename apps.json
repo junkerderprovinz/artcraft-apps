@@ -10,6 +10,6 @@
   { "app": "pdfcraft",    "title": "PdfCraft",    "version": "0.23.0",  "kind": "reading and editing PDFs" },
   { "app": "photocraft",  "title": "PhotoCraft",  "version": "0.23.1",  "kind": "photo editing" },
   { "app": "soundcraft",  "title": "SoundCraft",  "version": "0.21.0",  "kind": "audio recording and mixing" },
-  { "app": "vectorcraft", "title": "VectorCraft", "version": "0.25.0", "kind": "vector illustration" },
+  { "app": "vectorcraft", "title": "VectorCraft", "version": "0.25.1", "kind": "vector illustration" },
   { "app": "wordcraft",   "title": "WordCraft",   "version": "0.19.1",  "kind": "word processing" }
 ]

@@ -61,7 +61,7 @@ if ! (cd "$work" && grep " $name.tar.gz\$" SHA256SUMS.txt | sha256sum -c --statu
     exit 0
 fi
 
-tar xzf "$work/$name.tar.gz" -C "$work"
+tar xzf "$work/$name.tar.gz" --no-same-owner -C "$work"
 binary="$work/$name/bin/$app"
 if [ ! -x "$binary" ]; then
     log "The $title $latest download holds no bin/$app, $title $running starts."

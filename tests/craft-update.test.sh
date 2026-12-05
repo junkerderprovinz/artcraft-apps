@@ -24,7 +24,7 @@ publish() {
     mkdir -p "$tree/stage/$name/bin" "$tree/download/v$version"
     printf '#!/bin/sh\necho %s\n' "$version" > "$tree/stage/$name/bin/demo"
     chmod +x "$tree/stage/$name/bin/demo"
-    tar czf "$tree/download/v$version/$name.tar.gz" -C "$tree/stage" "$name"
+    tar czf "$tree/download/v$version/$name.tar.gz" --owner=1001 --group=1001 -C "$tree/stage" "$name"
     (cd "$tree/download/v$version" && sha256sum "$name.tar.gz" > SHA256SUMS.txt)
     printf '{\n  "tag_name": "v%s",\n  "prerelease": false\n}\n' "$version" > "$tree/latest.json"
 }
@@ -51,6 +51,9 @@ fresh() {
 
 w=$(fresh); publish "$w/tree" 0.22.0; run "$w" 0.21.0
 check "a newer release is installed and becomes current" '[ "$(current "$w")" = 0.22.0 ] && [ "$("$w/config/craft/current/bin/demo")" = 0.22.0 ]'
+
+w=$(fresh); publish "$w/tree" 0.22.0; run "$w" 0.21.0
+check "the installed files belong to the updater, not to the archive's owner" '[ "$(stat -c %u "$w/config/craft/0.22.0/bin/demo")" = "$(id -u)" ]'
 
 w=$(fresh); publish "$w/tree" 0.21.0; run "$w" 0.21.0
 check "the release the image ships installs nothing" '[ -z "$(current "$w")" ] && [ ! -d "$w/config/craft/0.21.0" ]'

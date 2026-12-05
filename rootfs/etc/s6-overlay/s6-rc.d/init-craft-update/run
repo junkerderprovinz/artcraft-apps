@@ -1,0 +1,13 @@
+#!/usr/bin/with-contenv bash
+# shellcheck shell=bash
+# Fetches a newer release of the app before the session starts, so the first
+# launch already runs it. A slow download must not hold up the desktop, so the
+# check gets two minutes and svc-craft-update finishes one that ran out.
+#
+# The folder stays owned by root, like the autostart, so the session user
+# cannot swap the program the watchdog keeps alive.
+mkdir -p "${CRAFT_HOME}"
+chown root:root "${CRAFT_HOME}"
+chmod 0755 "${CRAFT_HOME}"
+timeout 120 /usr/local/bin/craft-update && touch /run/craft-update.checked
+exit 0

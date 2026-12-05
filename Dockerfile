@@ -1,7 +1,8 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 # One ArtCraft app for Unraid on LinuxServer.io's baseimage-selkies, streamed to
 # the browser. Every app builds from this file; APP picks which one, and
-# apps.json holds the list and the pinned upstream versions.
+# apps.json holds the list. The build installs each app's newest release, and
+# the container fetches later ones by itself (craft-update).
 #
 # The apps are winit and wgpu programs that speak Wayland natively, so the base
 # runs in its Wayland mode (labwc) instead of Xvfb with openbox. They render on
@@ -46,7 +47,9 @@ ENV TITLE="${APP_TITLE}" \
     NO_DECOR="true" \
     RESTART_APP="true" \
     CRAFT_APP="${APP}" \
-    CRAFT_TITLE="${APP_TITLE}"
+    CRAFT_TITLE="${APP_TITLE}" \
+    CRAFT_VERSION="${APP_VERSION}" \
+    CRAFT_HOME="/config/.local/share/craft-updates"
 
 # The release's SHA256SUMS.txt is checked before the package is installed. The
 # packages declare their libraries; on top of that come Mesa's Vulkan and EGL
@@ -116,6 +119,9 @@ COPY .github/assets/icons/${APP}.png /usr/share/selkies/www/icon.png
 RUN chmod +x /usr/local/bin/print-banner.sh \
              /etc/s6-overlay/s6-rc.d/init-craft/run \
              /etc/s6-overlay/s6-rc.d/svc-craft-ready/run \
+             /etc/s6-overlay/s6-rc.d/init-craft-update/run \
+             /etc/s6-overlay/s6-rc.d/svc-craft-update/run \
+             /usr/local/bin/craft-update \
              /defaults/autostart
 
 EXPOSE 3001

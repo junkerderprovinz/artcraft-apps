@@ -81,7 +81,8 @@ If it has earned a place on your server or computer, toss a coin to your knight:
 <p><a id="3-what-it-does" href="#3-what-it-does"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/sections/3-what-it-does-dark.svg"><img src=".github/assets/sections/3-what-it-does.svg" alt="3. What it does" width="100%"></picture></a></p>
 
 - **One image per app.** PhotoCraft, FilmCraft, WordCraft and the rest each come as their own image and their own Unraid template, so you install the three you use and skip the other ten. Every image is built for amd64 and arm64.
-- **The official release packages.** Each image installs the app's `.deb` from its GitHub release and checks it against the release's `SHA256SUMS.txt` first. `apps.json` pins the version of every app.
+- **The official release packages.** Each image installs the app's `.deb` from its GitHub release and checks it against the release's `SHA256SUMS.txt` first.
+- **Updates on their own.** The apps get new releases almost daily, and the container fetches each one by itself, so you never wait for a new image. See [Updates](#updates).
 - **Selkies on Wayland.** The apps are Wayland programs, so the session runs on the Selkies base's Wayland compositor instead of an X server. The window fills the browser, and the app's own title bar is the only one.
 - **Files on your array.** `/storage` (all shares by default) shows up in the open and save dialogs, which come from the desktop portal and work like on any Linux desktop. Settings and workspaces stay in `/config`.
 - **Back after a close.** Quitting the app brings it straight back instead of leaving an empty desktop.
@@ -311,6 +312,12 @@ Swap `photocraft` for any app from the list above. Open `https://<server-ip>:300
 
 > [!NOTE]
 > The WebUI has no login by default, for use on a trusted network. Never expose it to the internet directly: put it behind a VPN or a reverse proxy with authentication, or set `CUSTOM_USER` and `PASSWORD` to turn on the built-in login.
+
+### Updates
+
+At every start and then every six hours, the container asks GitHub for the app's newest stable release. A newer one is downloaded to `/config/.local/share/craft-updates`, checked against the release's `SHA256SUMS.txt` and started the next time the app opens, so nothing closes while you work. Quitting the app from its menu starts the new version right away. The version before stays on disk until the one after next arrives.
+
+Set `AUTO_UPDATE` to `false` to keep the version that came with the image. The image itself is rebuilt every week with the newest release, and once it is as new as the download, the image's copy takes over again.
 
 ### Image tags
 

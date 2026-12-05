@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# Keeps the newest stable release of the app in $CRAFT_HOME and points
+# $CRAFT_HOME/current at it, so the next app start runs it. The image's own
+# version stays the fallback: current is removed whenever the image is as new
+# or updates are switched off.
+set -u
+
+app=${CRAFT_APP:?}
+title=${CRAFT_TITLE:-$app}
+image=${CRAFT_VERSION:?}
+home=${CRAFT_HOME:?}
+releases=${CRAFT_RELEASES:-https://api.github.com/repos/storytold/$app/releases/latest}
+downloads=${CRAFT_DOWNLOADS:-https://github.com/storytold/$app/releases/download}
+
+log() { echo "[craft-update] $*"; }
+
+# True when version $1 is newer than version $2.
+newer() { [ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | tail -n1)" = "$1" ]; }
+
+installed=$(readlink "$home/current" 2>/dev/null || true)
+
+case "${AUTO_UPDATE:-true}" in
+    false | no | off | 0)
+        [ -n "$installed" ] && rm -f "$home/current"
+        log "Updates are off, $title $image from the image starts."
+        exit 0
+        ;;
+esac
+
+if [ -n "$installed" ] && ! newer "$installed" "$image"; then
+    rm -f "$home/current"
+    installed=""
+fi
+running=${installed:-$image}
+
+latest=$(curl -fsSL --connect-timeout 10 --max-time 30 "$releases" 2>/dev/null |
+    sed -n 's/^ *"tag_name": *"v\{0,1\}\([^"]*\)".*/\1/p' | head -n1)
+if [ -z "$latest" ]; then
+    log "Could not reach the release list, $title $running starts."
+    exit 0
+fi
+if ! newer "$latest" "$running"; then
+    log "$title $running is up to date."
+    exit 0
+fi
+
+name="$app-$latest-linux-$(uname -m)"
+work="$home/.download"
+rm -rf "$work"
+mkdir -p "$work"
+trap 'rm -rf "$work"' EXIT
+
+log "Downloading $title $latest."
+if ! curl -fsSL --connect-timeout 10 --max-time 900 --retry 3 -o "$work/$name.tar.gz" "$downloads/v$latest/$name.tar.gz" ||
+    ! curl -fsSL --connect-timeout 10 --max-time 60 --retry 3 -o "$work/SHA256SUMS.txt" "$downloads/v$latest/SHA256SUMS.txt"; then
+    log "The download of $title $latest failed, $title $running starts."
+    exit 0
+fi
+if ! (cd "$work" && grep " $name.tar.gz\$" SHA256SUMS.txt | sha256sum -c --status - 2>/dev/null); then
+    log "$title $latest does not match its published checksum and was discarded."
+    exit 0
+fi
+
+tar xzf "$work/$name.tar.gz" -C "$work"
+binary="$work/$name/bin/$app"
+if [ ! -x "$binary" ]; then
+    log "The $title $latest download holds no bin/$app, $title $running starts."
+    exit 0
+fi
+# The download links against the image's libraries. A release that needs one
+# the image lacks waits for an image that has it.
+missing=$(ldd "$binary" 2>/dev/null | sed -n 's/^\s*\(\S*\) => not found.*/\1/p' | tr '\n' ' ')
+if [ -n "$missing" ]; then
+    log "$title $latest needs ${missing}which this image lacks, $title $running starts."
+    exit 0
+fi
+
+rm -rf "${home:?}/$latest"
+mv "$work/$name" "$home/$latest"
+ln -sfn "$latest" "$home/current"
+
+# The previous version stays as a fallback, and so does any version the open
+# app still runs from.
+in_use=$(for exe in /proc/[0-9]*/exe; do readlink "$exe"; done 2>/dev/null)
+for dir in "$home"/*/; do
+    dir=${dir%/}
+    [ -L "$dir" ] && continue
+    version=${dir##*/}
+    [ "$version" = "$latest" ] || [ "$version" = "$installed" ] && continue
+    grep -q "^$dir/" <<< "$in_use" && continue
+    rm -rf "$dir"
+done
+
+log "$title $latest is installed and starts with the next app start."

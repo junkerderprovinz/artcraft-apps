@@ -30,7 +30,8 @@ on:
       - '.github/assets/icons/**'
       - '.github/workflows/build.yml'
   # Weekly and on demand, the newest release is rebuilt without the layer cache
-  # to pick up the Selkies base and Ubuntu's security updates.
+  # to pick up the Selkies base, Ubuntu's security updates and each app's
+  # newest release.
   schedule:
     - cron: '0 4 * * 0'
   workflow_dispatch:
@@ -77,9 +78,18 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ needs.release.outputs.tag }}
-      - name: Read apps.json
+      - name: Read apps.json with each app's newest release
         id: read
-        run: echo "list=$(jq -c . apps.json)" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          list=$(jq -c '.[]' apps.json | while read -r entry; do
+            app=$(jq -r .app <<< "$entry")
+            version=$(gh api "repos/storytold/${app}/releases/latest" --jq '.tag_name | ltrimstr("v")')
+            [ -n "$version" ] || { echo "::error::storytold/${app} has no release"; exit 1; }
+            jq -c --arg version "$version" '. + {version: $version}' <<< "$entry"
+          done | jq -sc .)
+          echo "list=${list}" >> "$GITHUB_OUTPUT"
 
   build:
     needs: [ release, apps ]

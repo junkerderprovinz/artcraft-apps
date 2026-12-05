@@ -1,0 +1,8 @@
+#!/usr/bin/with-contenv bash
+# shellcheck shell=bash
+# Looks for a newer release every six hours while the container runs. It is
+# picked up the next time the app starts, so open work is never interrupted.
+[[ -e /run/craft-update.checked ]] || /usr/local/bin/craft-update
+while sleep 21600; do
+    /usr/local/bin/craft-update
+done

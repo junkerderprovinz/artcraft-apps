@@ -36,7 +36,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y shellcheck
           # All shell scripts shipped in the image and their tests: *.sh, the
-          # extensionless s6-rc.d service scripts (run), the labwc autostart and
+          # extensionless s6-rc.d service scripts (run), the autostart and
           # the tools in /usr/local/bin. Shebangs are honored; the with-contenv
           # scripts carry a "shellcheck shell=bash" directive.
           SCRIPTS=$(find rootfs tests -type f \( -name '*.sh' -o -name 'run' -o -name 'autostart' -o -path 'rootfs/usr/local/bin/*' \))

@@ -5,7 +5,7 @@
 # check gets two minutes and svc-craft-update finishes one that ran out.
 #
 # The folder stays owned by root, like the autostart, so the session user
-# cannot swap the program the watchdog keeps alive.
+# cannot swap the program the window manager keeps restarting.
 mkdir -p "${CRAFT_HOME}"
 chown root:root "${CRAFT_HOME}"
 chmod 0755 "${CRAFT_HOME}"

@@ -4,13 +4,12 @@
 # apps.json holds the list. The build installs each app's newest release, and
 # the container fetches later ones by itself (craft-update).
 #
-# The apps are winit and wgpu programs that speak Wayland natively, so the base
-# runs in its Wayland mode (labwc) instead of Xvfb with openbox. They render on
-# the GPU when one is passed in and fall back to Mesa's software drivers
-# otherwise.
+# The apps are winit and wgpu programs that speak Wayland natively, so Selkies
+# runs its window manager in Wayland mode. They render on the GPU when one is
+# passed in and fall back to Mesa's software drivers otherwise.
 
 # renovate: datasource=docker depName=ghcr.io/linuxserver/baseimage-selkies
-ARG BASE_TAG=ubunturesolute@sha256:d4ae325a438128738bfb058ef4f8e9b08ff11233e450944c40c6de23d317b7c7
+ARG BASE_TAG=ubunturesolute@sha256:0875db2b19baa803ea53826a3d30ea34787b410ba21e8734a0de4467b697aa1f
 FROM ghcr.io/linuxserver/baseimage-selkies:${BASE_TAG}
 
 ARG APP
@@ -29,23 +28,25 @@ LABEL org.opencontainers.image.vendor="junkerderprovinz"
 # TITLE feeds the PWA manifest; SELKIES_UI_TITLE is the visible tab/sidebar
 # title of the Selkies web client. Selkies will not start with basic auth on and
 # no password, so SELKIES_ENABLE_BASIC_AUTH=false keeps the no-login default;
-# the base's nginx still enforces HTTP basic auth once a real
-# CUSTOM_USER/PASSWORD is set.
+# Selkies still asks for HTTP basic auth once a real CUSTOM_USER/PASSWORD is
+# set.
 #
-# RESTART_APP=true turns on the base image's svc-watchdog, which runs the labwc
-# autostart again when the app disappears; otherwise closing the app leaves an
-# empty desktop until the container restarts. The watchdog matches the
-# autostart command line, which is why rootfs/defaults/autostart does not
-# `exec` the launch.
+# RESTART_APP=true has the Selkies window manager run the autostart again once
+# the app has exited; otherwise closing the app leaves an empty screen until the
+# container restarts. Each image runs a single app, so SELKIES_SESSION_SWITCH
+# takes the switch to the Selkies desktop shell out of the window menus.
 #
-# The apps draw their own title bar, so NO_DECOR drops the one labwc would
-# add on top of it.
+# The apps draw their own title bar, so NO_DECOR drops the one the window
+# manager would add on top of it. SELKIES_APP_LOGS keeps the app's error output
+# in the container log, where the base would discard it.
 ENV TITLE="${APP_TITLE}" \
     SELKIES_UI_TITLE="${APP_TITLE}" \
     SELKIES_ENABLE_BASIC_AUTH="false" \
     PIXELFLUX_WAYLAND="true" \
     NO_DECOR="true" \
     RESTART_APP="true" \
+    SELKIES_SESSION_SWITCH="false" \
+    SELKIES_APP_LOGS="true" \
     CRAFT_APP="${APP}" \
     CRAFT_TITLE="${APP_TITLE}" \
     CRAFT_VERSION="${APP_VERSION}" \
@@ -63,8 +64,7 @@ ENV TITLE="${APP_TITLE}" \
 #
 # The upgrade takes the fixes Ubuntu and Docker have published since
 # LinuxServer built the base. Its edits to package config files such as
-# sudoers are kept, and xvfb is held because the base replaces its Xvfb with
-# a patched build that an upgraded package would overwrite.
+# sudoers are kept.
 WORKDIR /tmp
 RUN set -eux; \
     case "${TARGETARCH}" in \
@@ -79,7 +79,6 @@ RUN set -eux; \
     grep " ${deb}\$" SHA256SUMS.txt > deb.sha256; \
     sha256sum -c deb.sha256; \
     apt-get update; \
-    apt-mark hold xvfb; \
     DEBIAN_FRONTEND=noninteractive apt-get upgrade -y \
         -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold; \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
@@ -95,14 +94,6 @@ RUN set -eux; \
     apt-get clean; \
     rm -rf /var/lib/apt/lists/* /tmp/*
 WORKDIR /
-
-# The base serves the web client without a cache header, so browsers keep the
-# page for days and show a black "connecting" screen while the container is
-# stopped. no-cache makes every load ask the container first.
-RUN set -eux; \
-    conf=/defaults/default.conf; \
-    grep -q 'location SUBFOLDER {' "$conf"; \
-    sed -i 's|^\( *\)location SUBFOLDER {|&\n\1  add_header Cache-Control "no-cache" always;|' "$conf"
 
 COPY rootfs/ /
 

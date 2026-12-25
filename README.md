@@ -11,7 +11,6 @@
   <a href="#4-the-apps"><img src="https://img.shields.io/badge/Images-13-1d99f3?style=for-the-badge&logo=docker&logoColor=white" alt="Images: 13" height="36"></a>&nbsp;
   <a href="https://github.com/junkerderprovinz?tab=packages&repo_name=artcraft-apps"><img src="https://img.shields.io/badge/Arch-amd64%20%7C%20arm64-success?style=for-the-badge&logo=linux&logoColor=white" alt="Arch" height="36"></a>&nbsp;
   <a href="https://github.com/storytold"><img src="https://img.shields.io/badge/Apps-ArtCraft-2f7bf5?style=for-the-badge&logoColor=white" alt="ArtCraft" height="36"></a>&nbsp;
-  <a href="https://ca.unraid.net/apps?q=craft"><img src="https://img.shields.io/badge/Unraid-Templates-f15a2c?style=for-the-badge&logo=unraid&logoColor=white" alt="Unraid" height="36"></a>&nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-blue?style=for-the-badge&logo=gnu&logoColor=white" alt="License: AGPL-3.0" height="36"></a>
 </p>
 

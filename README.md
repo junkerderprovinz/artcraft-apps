@@ -106,7 +106,10 @@ Computer-aided design and drafting: 2D drawings with layers, blocks, hatches and
 
 <details><summary>Screenshot</summary>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/cadcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/cadcraft-light.png" alt="CADCraft with a furnished apartment plan, its room schedule, and the layer and property panels on the right" width="100%"></picture></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/cadcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/cadcraft-light.png" alt="CADCraft with a furnished apartment plan, its room schedule, and the layer and property panels on the right" width="100%"></picture><br>
+  CADCraft shows a furnished apartment plan with its room schedule and the layer and property panels.
+</p>
 
 </details>
 
@@ -121,7 +124,10 @@ Presentations and slide shows that open and save PowerPoint decks.
 
 <details><summary>Screenshot</summary>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/deckcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/deckcraft-light.png" alt="DeckCraft in dark mode with a deck about the northern lights and a chart slide open for editing" width="100%"></picture></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/deckcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/deckcraft-light.png" alt="DeckCraft in dark mode with a deck about the northern lights and a chart slide open for editing" width="100%"></picture><br>
+  DeckCraft has a deck about the northern lights open, with a chart slide ready for editing.
+</p>
 
 </details>
 
@@ -136,7 +142,10 @@ Page layout and publishing for print and PDF.
 
 <details><summary>Screenshot</summary>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/designcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/designcraft-light.png" alt="DesignCraft with a magazine spread open, a sunset picture selected, and the pages and layers on the right" width="100%"></picture></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/designcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/designcraft-light.png" alt="DesignCraft with a magazine spread open, a sunset picture selected, and the pages and layers on the right" width="100%"></picture><br>
+  DesignCraft lays out a magazine spread, with the pages and layers on the right.
+</p>
 
 </details>
 
@@ -151,7 +160,10 @@ Motion graphics and compositing: compositions, keyframes and effects.
 
 <details><summary>Screenshot</summary>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/effectcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/effectcraft-light.png" alt="EffectCraft with an animated title in the composition view and its keyframes in the timeline" width="100%"></picture></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/effectcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/effectcraft-light.png" alt="EffectCraft with an animated title in the composition view and its keyframes in the timeline" width="100%"></picture><br>
+  EffectCraft animates a title, with its keyframes in the timeline.
+</p>
 
 </details>
 
@@ -166,7 +178,10 @@ Interface design and prototyping: frames, auto layout, components and prototypes
 
 <details><summary>Screenshot</summary>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/figcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/figcraft-light.png" alt="FigCraft with three screens of a hiking app side by side, the middle one selected" width="100%"></picture></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/figcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/figcraft-light.png" alt="FigCraft with three screens of a hiking app side by side, the middle one selected" width="100%"></picture><br>
+  FigCraft holds three screens of a hiking app side by side.
+</p>
 
 </details>
 
@@ -181,7 +196,10 @@ A nonlinear video editor with a timeline, effect controls, captions and export.
 
 <details><summary>Screenshot</summary>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/filmcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/filmcraft-light.png" alt="FilmCraft with a desert clip in the program monitor, its effect controls, the footage bin and a timeline of six clips" width="100%"></picture></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/filmcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/filmcraft-light.png" alt="FilmCraft with a desert clip in the program monitor, its effect controls, the footage bin and a timeline of six clips" width="100%"></picture><br>
+  FilmCraft edits a desert clip, with its effect controls, the footage bin and a timeline of six clips.
+</p>
 
 </details>
 
@@ -196,7 +214,10 @@ A spreadsheet with formulas, charts and Excel workbooks.
 
 <details><summary>Screenshot</summary>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/gridcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/gridcraft-light.png" alt="GridCraft with a sales dashboard of one table and three charts" width="100%"></picture></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/gridcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/gridcraft-light.png" alt="GridCraft with a sales dashboard of one table and three charts" width="100%"></picture><br>
+  GridCraft shows a sales dashboard with one table and three charts.
+</p>
 
 </details>
 
@@ -211,7 +232,10 @@ A photo library and non-destructive raw developer.
 
 <details><summary>Screenshot</summary>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/lightcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/lightcraft-light.png" alt="LightCraft with a lavender field at sunset, the albums on the left and the light sliders on the right" width="100%"></picture></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/lightcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/lightcraft-light.png" alt="LightCraft with a lavender field at sunset, the albums on the left and the light sliders on the right" width="100%"></picture><br>
+  LightCraft has a lavender field at sunset open, with albums on the left and light sliders on the right.
+</p>
 
 </details>
 
@@ -226,7 +250,10 @@ A PDF reader and editor: annotate, fill and sign forms, organise pages, redact a
 
 <details><summary>Screenshot</summary>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/pdfcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/pdfcraft-light.png" alt="PdfCraft with a walking guide open, highlighted lines on the page and four comments beside it" width="100%"></picture></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/pdfcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/pdfcraft-light.png" alt="PdfCraft with a walking guide open, highlighted lines on the page and four comments beside it" width="100%"></picture><br>
+  PdfCraft has a walking guide open, with highlighted lines and four comments beside the page.
+</p>
 
 </details>
 
@@ -241,7 +268,10 @@ A layered photo editor that opens PSD, Krita, OpenRaster and Affinity files.
 
 <details><summary>Screenshot</summary>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/photocraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/photocraft-light.png" alt="PhotoCraft with a poster built on Hokusai&#x27;s Great Wave, its layers and a curves adjustment" width="100%"></picture></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/photocraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/photocraft-light.png" alt="PhotoCraft with a poster built on Hokusai&#x27;s Great Wave, its layers and a curves adjustment" width="100%"></picture><br>
+  PhotoCraft edits a poster built on Hokusai's Great Wave, with its layers and a curves adjustment.
+</p>
 
 </details>
 
@@ -256,7 +286,10 @@ Multitrack audio recording, editing and mixing.
 
 <details><summary>Screenshot</summary>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/soundcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/soundcraft-light.png" alt="SoundCraft with the demo song open: colourful tracks for drums, bass, pad, keys and lead" width="100%"></picture></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/soundcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/soundcraft-light.png" alt="SoundCraft with the demo song open: colourful tracks for drums, bass, pad, keys and lead" width="100%"></picture><br>
+  SoundCraft has the demo song open, with colourful tracks for drums, bass, pad, keys and lead.
+</p>
 
 </details>
 
@@ -271,7 +304,10 @@ Vector illustration with paths, type and SVG and PDF in and out.
 
 <details><summary>Screenshot</summary>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/vectorcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/vectorcraft-light.png" alt="VectorCraft with a neon sunset poster, the sun selected and its settings on the right" width="100%"></picture></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/vectorcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/vectorcraft-light.png" alt="VectorCraft with a neon sunset poster, the sun selected and its settings on the right" width="100%"></picture><br>
+  VectorCraft draws a neon sunset poster, with the settings of the selected sun on the right.
+</p>
 
 </details>
 
@@ -286,7 +322,10 @@ A word processor that opens and saves Word documents.
 
 <details><summary>Screenshot</summary>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/wordcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/wordcraft-light.png" alt="WordCraft in dark mode with a studio handbook and its headings in the navigation pane" width="100%"></picture></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/wordcraft.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/artcraft-apps/main/.github/assets/screenshots/wordcraft-light.png" alt="WordCraft in dark mode with a studio handbook and its headings in the navigation pane" width="100%"></picture><br>
+  WordCraft has a studio handbook open, with its headings in the navigation pane.
+</p>
 
 </details>
 

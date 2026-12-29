@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
-# One ArtCraft app for Unraid on LinuxServer.io's baseimage-selkies, streamed to
+# One ArtCraft app on LinuxServer.io's baseimage-selkies, streamed to
 # the browser. Every app builds from this file; APP picks which one, and
 # apps.json holds the list. The build installs each app's newest release, and
 # the container fetches later ones by itself (craft-update).
@@ -19,7 +19,7 @@ ARG TARGETARCH
 
 LABEL maintainer="junkerderprovinz"
 LABEL org.opencontainers.image.title="${APP}"
-LABEL org.opencontainers.image.description="${APP_TITLE} for Unraid with a Selkies web desktop, in your browser without a VNC client"
+LABEL org.opencontainers.image.description="${APP_TITLE} on a Selkies web desktop, in your browser without a VNC client"
 LABEL org.opencontainers.image.source="https://github.com/junkerderprovinz/artcraft-apps"
 LABEL org.opencontainers.image.version="${APP_VERSION}"
 LABEL org.opencontainers.image.licenses="AGPL-3.0-only"

@@ -37,5 +37,5 @@ jobs:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           repository: ${{ vars.DOCKERHUB_USERNAME }}/${{ matrix.app.app }}
-          short-description: "${{ matrix.app.title }} for Unraid, in your browser via Selkies: ${{ matrix.app.kind }}."
+          short-description: "${{ matrix.app.title }} in your browser via Selkies: ${{ matrix.app.kind }}."
           enable-url-completion: true
